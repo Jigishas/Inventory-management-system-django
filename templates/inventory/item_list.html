@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventory List{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2>Inventory Items</h2>
+        <a href="{% url 'item_create' %}" class="btn btn-success">Add New Item</a>
+    </div>
+
+    {% if items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'item_detail' item.pk %}" style="text-decoration: none; color: #3498db; font-weight: 600;">
+                                {{ item.name }}
+                            </a>
+                        </td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ item.price }}</td>
+                        <td>{{ item.created_at|date:"M d, Y" }}</td>
+                        <td class="actions">
+                            <a href="{% url 'item_detail' item.pk %}" class="btn">View</a>
+                            <a href="{% url 'item_update' item.pk %}" class="btn btn-warning">Edit</a>
+                            <a href="{% url 'item_delete' item.pk %}" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <p>No items in inventory yet.</p>
+            <a href="{% url 'item_create' %}" class="btn btn-success" style="margin-top: 1rem;">Add Your First Item</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
